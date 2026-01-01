@@ -3,20 +3,20 @@ kind: Service
 metadata:
   name: multi-juicer-service-loadbalancer
   annotations:
-    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: <ARN to TLS Cert from ACM>
+    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: <ARN to TLS Cert from ACM (In same region)>
     service.beta.kubernetes.io/aws-load-balancer-backend-protocol: http
     service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "https"
 spec:
   type: LoadBalancer
   selector:
-    app.kubernetes.io/instance: juice-balancer-multi-juicer
-    app.kubernetes.io/name: juice-balancer
+    app.kubernetes.io/instance: balancer-multi-juicer
+    app.kubernetes.io/name: balancer
   ports:
     - name: http
       protocol: TCP
       port: 80
-      targetPort: 3000  
+      targetPort: 8080
     - name: https
       protocol: TCP
       port: 443
-      targetPort: 3000
+      targetPort: 8080
